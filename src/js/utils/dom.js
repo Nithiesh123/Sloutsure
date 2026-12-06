@@ -1,0 +1,15 @@
+/**
+ * Minimal safe DOM and escaping helpers for Vanilla JS template rendering.
+ */
+
+const ESCAPE_MAP = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+};
+
+export function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (ch) => ESCAPE_MAP[ch]);
+}

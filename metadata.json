@@ -1,0 +1,6 @@
+{
+  "name": "SlotSure",
+  "description": "Multi-tenant appointment booking, customer management, payment collection, and business automation SaaS platform for Indian SMBs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,11 +1,25 @@
-<div align="center">
+# SlotSure
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Multi-tenant appointment booking, customer CRM, and Razorpay payment collection SaaS built for service businesses in India (`INR ₹`, `Asia/Kolkata`).
 
-  <h1>Built with AI Studio</h2>
+## Tech Stack
+- **Frontend**: HTML5, Tailwind CSS v4, Vanilla JavaScript (ES Modules), Chart.js, Lucide Icons (no React/Angular/Vue).
+- **Backend**: Node.js, Express.js (with Vite middleware in dev).
+- **Planned Persistence & Payments (Phases 2–8)**: MongoDB + Mongoose, JWT HTTP-only cookies, Razorpay Dual-Flow Payments, Nodemailer + WhatsApp Business API.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Development Setup
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+```bash
+npm install
+npm run dev
+```
 
-</div>
+Open `http://localhost:3000`.
+
+## Scripts
+- `npm run dev` — Start Express + Vite dev server on port 3000
+- `npm run build` — Build frontend bundle into `dist/`
+- `npm test` — Run unit tests (`node:test` via `tsx`)
+- `npm run lint` — TypeScript check
+
+See `docs/ARCHITECTURE.md` for the full database schema, multi-tenant architecture, and REST API route specification.
