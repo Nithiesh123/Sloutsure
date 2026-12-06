@@ -8,12 +8,12 @@ export function renderPricingSection({ showComparison = true } = {}) {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div class="max-w-2xl space-y-3">
-            <p class="text-xs font-semibold text-indigo-700 tracking-wide">Transparent INR Pricing · 7-Day Free Trial</p>
+            <p class="text-xs font-semibold text-indigo-700 tracking-wide">Transparent INR Pricing · 7-Day Free Trial on Starter</p>
             <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight text-balance">
               Simple monthly or annual plans built for Indian SMBs
             </h2>
             <p class="text-base text-slate-600">
-              Every plan starts with a 7-day free trial. Customer appointment payments settle to your own Razorpay merchant setup.
+              Start with a 7-day free trial on the Starter (₹299/mo) plan, or subscribe directly to Growth or Business. Customer appointment payments settle to your own Razorpay merchant setup.
             </p>
           </div>
 
@@ -91,9 +91,11 @@ function renderPlanCardsHtml(billingCycle) {
           <div class="flex items-baseline justify-between gap-2">
             <h3 class="text-xl font-bold text-slate-900">${escapeHtml(plan.name)}</h3>
             ${
-              isFeatured
-                ? `<span class="text-xs font-semibold text-indigo-700">Recommended</span>`
-                : `<span class="text-xs text-slate-500">7-day trial</span>`
+              plan.trialDays > 0
+                ? `<span class="text-xs font-semibold text-emerald-700">${plan.trialDays}-day free trial</span>`
+                : isFeatured
+                  ? `<span class="text-xs font-semibold text-indigo-700">Recommended</span>`
+                  : `<span class="text-xs text-slate-500">Paid plan</span>`
             }
           </div>
           <p class="mt-2 text-sm text-slate-600 leading-relaxed">${escapeHtml(plan.audience)}</p>
@@ -140,7 +142,7 @@ function renderPlanCardsHtml(billingCycle) {
                 : 'bg-slate-900 text-white hover:bg-slate-800'
             }"
           >
-            Start 7-Day Free Trial
+            ${plan.trialDays > 0 ? 'Start 7-Day Free Trial' : `Get ${escapeHtml(plan.name)}`}
           </a>
         </div>
       </article>

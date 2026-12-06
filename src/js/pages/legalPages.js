@@ -14,8 +14,8 @@ export function renderTermsPage() {
             <p>SlotSure provides multi-tenant appointment scheduling, customer relationship management, and payment workflow tooling to businesses registered in India.</p>
           </section>
           <section class="space-y-2">
-            <h2 class="text-base font-bold text-slate-900">2. Subscriptions &amp; 7-Day Free Trial</h2>
-            <p>Business plans (Starter ₹299/month, Growth ₹599/month, Business ₹1,199/month) include a 7-day free trial. Unless cancelled before trial expiry, recurring billing applies via Razorpay Subscriptions in INR.</p>
+            <h2 class="text-base font-bold text-slate-900">2. Subscriptions &amp; Starter Free Trial</h2>
+            <p>The Starter plan (₹299/month) includes a 7-day free trial; unless cancelled before trial expiry, recurring billing applies via Razorpay Subscriptions in INR. Growth (₹599/month) and Business (₹1,199/month) plans start directly on paid billing without a free trial.</p>
           </section>
           <section class="space-y-2">
             <h2 class="text-base font-bold text-slate-900">3. Customer Appointment Payments</h2>

@@ -10,7 +10,7 @@ SlotSure is a multi-tenant SaaS appointment booking, CRM, and payment collection
 - **Backend (REST API & SSR Shell)**: Node.js + Express.js (`server.ts` mounting Vite in development and serving `/dist` in production) with modular `server/` layers: `config/`, `models/`, `middleware/`, `validators/`, `services/`, `controllers/`, `routes/`, `utils/`.
 - **Persistence & Multi-Tenancy**: MongoDB + Mongoose with `businessId` tenant scoping enforced at the middleware and repository/query layer on every tenant-owned collection.
 - **Dual-Flow Payment Architecture (Razorpay)**:
-  1. **SaaS Subscription Billing (`SlotSure <- Business`)**: Razorpay Subscriptions & Plan Billing (`Starter ₹299/mo`, `Growth ₹599/mo`, `Business ₹1,199/mo`, 7-day trial, annual 20% discount).
+  1. **SaaS Subscription Billing (`SlotSure <- Business`)**: Razorpay Subscriptions & Plan Billing (`Starter ₹299/mo` with 7-day free trial, `Growth ₹599/mo` and `Business ₹1,199/mo` direct paid billing, annual 20% discount).
   2. **Customer Booking Payments (`Business <- Customer`)**: Separate merchant/Route settlement flow (`linkedAccountId` / business-owned Razorpay merchant configuration) so customer booking revenue never mixes with SlotSure SaaS subscription revenue.
 - **Security Layer**: HTTP-only `SameSite=Lax` JWT cookies, bcrypt (cost 12), RBAC (`OWNER`, `MANAGER`, `STAFF`, `CUSTOMER`, `SUPER_ADMIN`), rate limiting, Helmet CSP/headers, Mongoose sanitize, HMAC-SHA256 Razorpay signature & idempotent webhook verification (`WebhookEvent`), and `AuditLog` ledger.
 
@@ -28,7 +28,7 @@ SlotSure is a multi-tenant SaaS appointment booking, CRM, and payment collection
 | `Availability` | `businessId`, `staffId` (nullable for business-wide), `weeklySchedule[]`, `holidays[]`, `advanceBookingHours`, `cancellationWindowHours` | Compound: `(businessId, staffId)` |
 | `Customer` | `businessId`, `userId` (optional), `name`, `email`, `phone`, `totalBookings`, `totalSpentInr`, `lastAppointmentAt`, `internalNotes` | Unique Compound: `(businessId, phone)` |
 | `Booking` | `businessId`, `customerId`, `serviceId`, `staffId`, `startTimeUtc`, `endTimeUtc`, `status` (`Pending`/`Confirmed`/`Completed`/`Cancelled`/`No-show`/`Refund pending`/`Refunded`), `paymentStatus`, `totalAmountInr`, `paidAmountInr` | Unique Partial/Slot Guard: `(businessId, staffId, startTimeUtc)` for active bookings |
-| `SubscriptionPlan` | `code` (`STARTER`/`GROWTH`/`BUSINESS`), `name`, `monthlyPriceInr`, `annualPriceInr`, `trialDays` (`7`), `entitlements{}` | Unique: `code` |
+| `SubscriptionPlan` | `code` (`STARTER`/`GROWTH`/`BUSINESS`), `name`, `monthlyPriceInr`, `annualPriceInr`, `trialDays` (`7` for Starter, `0` for Growth/Business), `entitlements{}` | Unique: `code` |
 | `Subscription` | `businessId`, `planId`, `billingCycle` (`MONTHLY`/`ANNUAL`), `status` (`TRIALING`/`ACTIVE`/`PAST_DUE`/`GRACE`/`CANCELLED`/`EXPIRED`), `trialEndsAt`, `currentPeriodEnd`, `graceEndsAt`, `razorpaySubscriptionId` | Unique: `businessId`; Index: `status` |
 | `Payment` | `businessId`, `flowType` (`SAAS_SUBSCRIPTION`/`BOOKING_PAYMENT`), `bookingId` (nullable), `subscriptionId` (nullable), `amountInr`, `status`, `gatewayOrderId`, `gatewayPaymentId`, `gatewaySignatureVerified`, `refundId` | Unique: `gatewayPaymentId` (sparse); Compound: `(businessId, flowType, createdAt)` |
 | `Notification` | `businessId`, `channel` (`EMAIL`/`WHATSAPP`), `eventType`, `recipient`, `providerMessageId`, `status` (`QUEUED`/`SENT`/`FAILED`), `errorMessage` | Compound: `(businessId, createdAt)` |
@@ -47,7 +47,7 @@ SlotSure is a multi-tenant SaaS appointment booking, CRM, and payment collection
 - `POST /api/public/book/:slug` — Create booking + Razorpay booking order (transactional)
 
 ### Auth & Account (`/api/auth`)
-- `POST /api/auth/register` — Create owner account + isolated Business workspace + 7-day trial Subscription
+- `POST /api/auth/register` — Create owner account + isolated Business workspace + Subscription (7-day trial on Starter ₹299 only)
 - `POST /api/auth/login` — Issue HTTP-only JWT cookies
 - `POST /api/auth/logout` — Clear session cookies
 - `POST /api/auth/verify-email` — Verify email token

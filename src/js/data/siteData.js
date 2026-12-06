@@ -33,7 +33,7 @@ export const PRICING_PLANS = [
     name: 'Growth',
     audience: 'For growing salons, academies, and multi-trainer studios',
     monthlyInr: 599,
-    trialDays: 7,
+    trialDays: 0,
     featured: true,
     limits: [
       'Everything in Starter',
@@ -49,7 +49,7 @@ export const PRICING_PLANS = [
     name: 'Business',
     audience: 'For multi-branch service brands and high-volume teams',
     monthlyInr: 1199,
-    trialDays: 7,
+    trialDays: 0,
     featured: false,
     limits: [
       'Everything in Growth',
@@ -65,7 +65,7 @@ export const PRICING_PLANS = [
 export const COMPARISON_ROWS = [
   { feature: 'Business Locations', starter: '1 location', growth: '1 location', business: 'Up to 5 locations' },
   { feature: 'Staff Accounts & Schedules', starter: '1 account', growth: 'Up to 10 accounts', business: 'Unlimited' },
-  { feature: '7-Day Free Trial', starter: 'Included', growth: 'Included', business: 'Included' },
+  { feature: '7-Day Free Trial', starter: 'Included', growth: '—', business: '—' },
   { feature: 'Public Booking Page (slotsure.com/book/...)', starter: 'Standard', growth: 'Standard', business: 'Custom Branded' },
   { feature: 'Double-Booking Slot Lock', starter: 'Included', growth: 'Included', business: 'Included' },
   { feature: 'Customer CRM & CSV Export', starter: 'Included', growth: 'Included', business: 'Included' },
@@ -149,7 +149,7 @@ export const HOW_IT_WORKS_STEPS = [
   {
     step: 'Step 01',
     title: 'Create your business workspace',
-    description: 'Register with your business name and category to claim your public link (slotsure.com/book/your-name) with a 7-day free trial.',
+    description: 'Register with your business name and category to claim your public link (slotsure.com/book/your-name), starting with a 7-day free trial on the Starter ₹299 plan.',
   },
   {
     step: 'Step 02',
@@ -195,7 +195,7 @@ export const DEMO_TESTIMONIALS = [
 export const FAQ_ITEMS = [
   {
     question: 'How does the 7-day free trial work?',
-    answer: 'Every new business workspace begins with a full 7-day trial of your chosen plan (Starter, Growth, or Business). You can configure services, test booking links, and explore analytics before activating your Razorpay monthly or annual subscription.',
+    answer: 'The 7-day free trial is exclusively available on the Starter plan (₹299/month). You can configure services, test booking links, and explore analytics before activating billing. Growth (₹599/month) and Business (₹1,199/month) plans start directly on paid billing, and you can upgrade anytime.',
   },
   {
     question: 'Do customer booking payments go to SlotSure or directly to my business?',

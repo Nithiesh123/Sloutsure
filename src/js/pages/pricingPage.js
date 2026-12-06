@@ -11,7 +11,7 @@ export function renderPricingPage() {
             Predictable pricing in Indian Rupees, built to scale with your staff
           </h1>
           <p class="text-base text-slate-600">
-            Start with a 7-day free trial. Upgrade, downgrade, or switch between monthly and annual cycles anytime.
+            Start with a 7-day free trial on Starter (₹299/month), or choose Growth and Business with direct monthly or annual billing.
           </p>
         </div>
       </div>

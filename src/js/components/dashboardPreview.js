@@ -89,7 +89,7 @@ export function renderDashboardPreview() {
           </div>
 
           <div class="hidden md:block p-4 border-t border-slate-800 text-xs text-slate-400 preview-sidebar-label">
-            <p class="font-medium text-slate-200">Growth Plan Trial</p>
+            <p class="font-medium text-slate-200">Growth Plan · Active</p>
             <p class="mt-0.5">slotsure.com/book/aura</p>
           </div>
         </aside>

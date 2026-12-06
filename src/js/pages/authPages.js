@@ -63,7 +63,7 @@ export function renderLoginPage() {
 
           <p class="text-center text-sm text-slate-600 pt-2 border-t border-slate-100">
             New to SlotSure?
-            <a href="/register" data-link class="font-semibold text-indigo-700 hover:text-indigo-900">Start your 7-day free trial</a>
+            <a href="/register?plan=starter" data-link class="font-semibold text-indigo-700 hover:text-indigo-900">Start your Starter free trial</a>
           </p>
         </div>
       </div>
@@ -111,15 +111,24 @@ export function bindLoginPageEvents() {
 }
 
 export function renderRegisterPage(queryParams = new URLSearchParams()) {
-  const preselectedPlan = queryParams.get('plan') || 'growth';
-  const preselectedBilling = queryParams.get('billing') || 'monthly';
+  const requestedPlan = queryParams.get('plan');
+  const preselectedPlan = PRICING_PLANS.some((p) => p.code === requestedPlan) ? requestedPlan : 'starter';
+  const preselectedBilling = queryParams.get('billing') === 'annual' ? 'annual' : 'monthly';
+  const activePlan = PRICING_PLANS.find((p) => p.code === preselectedPlan) || PRICING_PLANS[0];
+  const hasTrial = activePlan.trialDays > 0;
 
   return `
     <section class="py-12 sm:py-16 bg-[#F8FAFC] flex-1">
       <div class="max-w-xl mx-auto px-4 sm:px-6">
         <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
           <div class="space-y-1.5">
-            <p class="text-xs font-semibold text-indigo-700">7-Day Free Trial · No Card Charge Today</p>
+            <p id="reg-trial-kicker" class="text-xs font-semibold text-indigo-700">
+              ${
+                hasTrial
+                  ? '7-Day Free Trial on Starter (₹299/mo) · No Card Charge Today'
+                  : `${escapeHtml(activePlan.name)} Plan (₹${activePlan.monthlyInr}/mo) · Direct Paid Subscription (No Free Trial)`
+              }
+            </p>
             <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Create your SlotSure business account</h1>
             <p class="text-sm text-slate-600">Set up your isolated business workspace and public booking link.</p>
           </div>
@@ -201,7 +210,7 @@ export function renderRegisterPage(queryParams = new URLSearchParams()) {
             </div>
 
             <div>
-              <label for="reg-plan" class="block text-sm font-medium text-slate-800 mb-1.5">Trial plan</label>
+              <label for="reg-plan" class="block text-sm font-medium text-slate-800 mb-1.5">Selected plan</label>
               <select
                 id="reg-plan"
                 name="plan"
@@ -210,7 +219,11 @@ export function renderRegisterPage(queryParams = new URLSearchParams()) {
                 ${PRICING_PLANS.map(
                   (p) => `
                   <option value="${p.code}" ${p.code === preselectedPlan ? 'selected' : ''}>
-                    ${escapeHtml(p.name)} — ₹${p.monthlyInr}/month (${escapeHtml(preselectedBilling)} billing after 7-day trial)
+                    ${escapeHtml(p.name)} — ₹${p.monthlyInr}/month (${
+                      p.trialDays > 0
+                        ? `7-day free trial, then ${escapeHtml(preselectedBilling)}`
+                        : `${escapeHtml(preselectedBilling)} billing, no free trial`
+                    })
                   </option>
                 `
                 ).join('')}
@@ -283,11 +296,23 @@ export function bindRegisterPageEvents() {
   const businessInput = document.getElementById('reg-businessName');
   const slugPreview = document.getElementById('reg-slug-preview');
   const banner = document.getElementById('register-status-banner');
+  const planSelect = document.getElementById('reg-plan');
+  const trialKicker = document.getElementById('reg-trial-kicker');
 
   if (businessInput && slugPreview) {
     businessInput.addEventListener('input', () => {
       const slug = slugifyBusinessName(businessInput.value) || 'your-business';
       slugPreview.textContent = `slotsure.com/book/${slug}`;
+    });
+  }
+
+  if (planSelect && trialKicker) {
+    planSelect.addEventListener('change', () => {
+      const chosen = PRICING_PLANS.find((p) => p.code === planSelect.value) || PRICING_PLANS[0];
+      trialKicker.textContent =
+        chosen.trialDays > 0
+          ? '7-Day Free Trial on Starter (₹299/mo) · No Card Charge Today'
+          : `${chosen.name} Plan (₹${chosen.monthlyInr}/mo) · Direct Paid Subscription (No Free Trial)`;
     });
   }
 

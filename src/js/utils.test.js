@@ -85,9 +85,24 @@ test('validateRegistrationForm checks password match, phone, and terms consent',
   assert.equal(valid.valid, true);
 });
 
+import { PRICING_PLANS } from './data/siteData.js';
+
 test('validateLoginForm and validateForgotPasswordForm validate email and password length', () => {
   assert.equal(validateLoginForm({ email: 'bad', password: '123' }).valid, false);
   assert.equal(validateLoginForm({ email: 'owner@slotsure.in', password: 'Password123' }).valid, true);
   assert.equal(validateForgotPasswordForm({ email: 'bad' }).valid, false);
   assert.equal(validateForgotPasswordForm({ email: 'owner@slotsure.in' }).valid, true);
+});
+
+test('free trial is enabled exclusively on Starter ₹299 plan', () => {
+  const starter = PRICING_PLANS.find((p) => p.code === 'starter');
+  const growth = PRICING_PLANS.find((p) => p.code === 'growth');
+  const business = PRICING_PLANS.find((p) => p.code === 'business');
+
+  assert.equal(starter?.monthlyInr, 299);
+  assert.equal(starter?.trialDays, 7);
+  assert.equal(growth?.monthlyInr, 599);
+  assert.equal(growth?.trialDays, 0);
+  assert.equal(business?.monthlyInr, 1199);
+  assert.equal(business?.trialDays, 0);
 });

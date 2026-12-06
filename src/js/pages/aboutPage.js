@@ -36,7 +36,7 @@ export function renderAboutPage() {
         <div class="bg-white border border-slate-200 rounded-xl p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div class="space-y-1.5">
             <h2 class="text-xl font-bold text-slate-900">Ready to organise your booking calendar?</h2>
-            <p class="text-sm text-slate-600">Launch your public booking page in minutes with a 7-day free trial.</p>
+            <p class="text-sm text-slate-600">Launch your public booking page in minutes with a 7-day free trial on Starter (₹299/mo).</p>
           </div>
           <div class="flex flex-wrap gap-3 shrink-0">
             <a href="/register" data-link class="px-5 py-2.5 text-sm font-semibold text-white bg-indigo-800 hover:bg-indigo-900 rounded-lg ss-transition">
